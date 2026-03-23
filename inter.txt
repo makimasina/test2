@@ -1,0 +1,53 @@
+LJEKARNA TABLICA (INTERNET)
+	ljekarna.html
+<html><body>
+<form action=„ljekarna.php" method="post">
+<table border="0">
+	<tr bgcolor="#cccccc">
+		<td width="150">Artikal</td>
+		<td width="150">Kolicina</td>
+	</tr>
+	<tr>
+		<td>Andol</td>
+		<td align="center"> <input type="text" name="kolicina1“ size=“6”></td>
+	</tr>
+	<tr>
+		<td>Aspirin</td>
+		<td align="center"> <input type="text" name="kolicina2” size=“6”></td>
+	</tr>
+	<tr>
+</body>
+</html>
+
+
+LJEKARNA PHP (INTERNET)
+<?php
+$kolicina1 = $_POST['kolicina1'];
+$kolicina2 = $_POST['kolicina2'];
+$kolicina3 = $_POST['kolicina3'];
+$nadji = $_POST['nadji'];
+
+echo „<p>Roba narucena u”; 
+echo date('H:i, jS F');
+echo „</p>”;
+echo „<p>Naručili ste: </p>”;
+$ukupno = 0;
+$ukupno = $kolicina1 + $kolicina2 + $kolicina3;
+echo „Ukupna kolicina:  $ukupno <br />”;
+if ($ukupno == 0) {
+			echo „Niste kupili nista!<br />”;
+			} 
+$ukupna_cijena = 0.00;
+define('ANDOLCIJENA', 20);
+define('ASPIRINCIJENA', 30);
+define('VITCCIJENA‘, 40);
+	$ukupna_cijena = $kolicina1 * ANDOLCIJENA+ $kolicina2 * ASPIRINCIJENA + $kolicina3 * VITCCIJENA;
+	echo „Ukupno bez poreza:  .number_format($ukupna_cijena, 2)  kuna<br/>”;
+	$porez = 0.25; // porez je 25%
+	$ukupna_cijena = $ukupna_cijena * (1 + $porez);
+	echo „Ukupno sa porezom:  .number_format($ukupna_cijena, 2)  kuna<br/>‘”
+if ($nadji == 'a')
+echo „<p>HVALA!</p>”;
+else
+echo „<p>Hvala! Dođite nam ponovno!</p>”;
+?>

@@ -1,0 +1,106 @@
+CHAT
+<!-- forma.html -->
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<title>Online ljekarna</title>
+<style>
+body { background-color:#f0f8ff; font-family:Arial; }
+form { background:white; padding:20px; width:300px; margin:auto; border-radius:10px; }
+h1 { text-align:center; }
+</style>
+</head>
+<body>
+<h1>Online ljekarna</h1>
+<form action="obradi.php" method="post">
+
+Ime: <input type="text" name="ime"><br><br>
+
+Zdravstvena kartica: <input type="text" name="kartica"><br><br>
+
+Proizvodi:<br>
+<input type="checkbox" name="proizvodi[]" value="andol"> Andol<br>
+<input type="checkbox" name="proizvodi[]" value="aspirin"> Aspirin<br>
+<input type="checkbox" name="proizvodi[]" value="vitaminC"> Vitamin C<br><br>
+
+Način plaćanja:
+<select name="placanje">
+<option value="pouzece">Pouzećem</option>
+<option value="direktno">Bankarstvo-direktan prijenos</option>
+<option value="rate">Bankarstvo-rate</option>
+</select><br><br>
+
+Redovni kupac:
+<input type="checkbox" name="redovni" value="da"><br><br>
+
+<input type="submit" value="Naruči">
+</form>
+</body>
+</html>
+
+
+
+
+CHAT PHP
+<!-- obradi.php -->
+<?php
+
+define("ANDOL", 3.75);
+define("ASPIRIN", 5.20);
+define("VITAMINC", 7.50);
+
+$ime = $_POST['ime'];
+$kartica = $_POST['kartica'];
+$proizvodi = $_POST['proizvodi'] ?? [];
+$placanje = $_POST['placanje'];
+$redovni = $_POST['redovni'] ?? "ne";
+
+echo "<h1>Online ljekarna</h1>";
+echo "<h2>Ljekarna narudžba</h2>";
+echo "<h3>Fiskalni račun</h3>";
+
+// Validacija kartice
+if(!preg_match('/^[0-9]{9,11}$/', $kartica)){
+echo "Neispravan broj zdravstvene kartice!";
+exit;
+}
+
+// Datum
+echo "Datum: " . date("Y-m-d") . "<br><br>";
+
+$ukupno = 0;
+
+echo "Naručeno:<br>";
+
+foreach($proizvodi as $p){
+if($p == "andol"){ echo "Andol - " . ANDOL . "€<br>"; $ukupno += ANDOL; }
+if($p == "aspirin"){ echo "Aspirin - " . ASPIRIN . "€<br>"; $ukupno += ASPIRIN; }
+if($p == "vitaminC"){ echo "Vitamin C - " . VITAMINC . "€<br>"; $ukupno += VITAMINC; }
+}
+
+// PDV 25%
+$ukupno = $ukupno * 1.25;
+
+// Popust
+if($placanje == "direktno"){
+$ukupno *= 0.95;
+echo "<br>Primijenjen popust 5%!<br>";
+}
+
+echo "<br>Ukupno: " . number_format($ukupno, 2) . "€<br>";
+
+// Bonus
+if($ukupno > 30){
+echo "Dobivate iznenađenje pri sljedećoj kupnji!<br>";
+echo "<img src='poklon.jpg' style='opacity:0.5; width:200px; transition:0.3s;' onmouseover=\"this.style.opacity=1; this.style.width='240px'; this.style.boxShadow='5px 5px 15px gray';\" onmouseout=\"this.style.opacity=0.5; this.style.width='200px'; this.style.boxShadow='none';\">";
+}
+
+// Poruka
+if($redovni == "da"){
+echo "<br>Hvala na Vašoj narudžbi!";
+}else{
+echo "<br>Hvala. Dođite nam opet!";
+}
+
+?>
